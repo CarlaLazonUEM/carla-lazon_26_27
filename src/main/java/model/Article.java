@@ -1,10 +1,19 @@
 package model;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.example.Calculator;
 
-    public class Article {
+    public class Article{
+
+        @JsonProperty("name")
         private String nombre;
+
+        @JsonProperty("quantity")
         private int cantidad;
+
+        @JsonProperty("unitPrice")
         private double precio;
+
+        @JsonProperty("discount")
         private double descuento;
 
         public Article() {
@@ -30,10 +39,12 @@ import org.example.Calculator;
         }
 
         public int getCantidad() {
+
             return cantidad;
         }
 
         public void setCantidad(int cantidad) {
+
             this.cantidad = cantidad;
         }
 
@@ -65,6 +76,8 @@ import org.example.Calculator;
 
         @Override
         public String toString() {
-            return "Article: " + nombre + " Cantidad: " + cantidad + " Precio: " + precio + " €" + "GrossAmount: " + getGrossAmount() + " €";
+            return "Article: " + nombre + " Cantidad: " +
+                    cantidad + " Precio: " + precio + " €" + "GrossAmount: " +
+                    getGrossAmount() + " €";
         }
     }

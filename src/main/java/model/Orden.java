@@ -1,20 +1,23 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Orden {
+
+    @JsonProperty("id")
     String idPedido;
-    ArrayList<String> listaProductos = new ArrayList<>();
+
+    @JsonProperty("articles")
+    List<Article> listaProductos = new ArrayList<>();
 
     public Orden() {
-        this.idPedido = "P-001";
-        listaProductos.add("Pan");
-        listaProductos.add("Carne");
-        listaProductos.add("Bacon");
-        listaProductos.add("Gaseosa");
+        this.idPedido = "";
+        this.listaProductos = new ArrayList<>();
     }
 
-    public Orden(String idPedido, ArrayList<String> listaProductos) {
+    public Orden(String idPedido, List<Article> listaProductos) {
         this.idPedido = idPedido;
         this.listaProductos = listaProductos;
     }
@@ -27,30 +30,32 @@ public class Orden {
         this.idPedido = idPedido;
     }
 
-    public ArrayList<String> getListaProductos() {
+    public List<Article> getListaProductos() {
         return listaProductos;
     }
 
-    public void setListaProductos(ArrayList<String> listaProductos) {
+    public void setListaProductos(List<Article> listaProductos) {
         this.listaProductos = listaProductos;
     }
 
     public double getGrossTotal() {
-        if (listaProductos == null) {
+        if (listaProductos == null || listaProductos.isEmpty()) {
             return 0.0;
         }
-        double precioPorArticulo = 2.50; //Todos los artículos valen lo mismo
-        return listaProductos.size() * precioPorArticulo;
+        double total = 0.0;
+        for (Article article : listaProductos) {
+            total += article.getGrossAmount();
+        }
+        return total;
     }
 
-    // Para añadir el descuento(%)
     public double getDiscountedTotal(double porcentajeDescuento) {
         return getGrossTotal() * (1 - porcentajeDescuento / 100.0);
     }
 
     @Override
     public String toString() {
-        return "Orden:" + "idPedido='" + idPedido + "\n"
+        return "Orden:" + "idPedido='" + idPedido
                 + "listaProductos = " + listaProductos + ", grossTotal = " + getGrossTotal();
     }
 }
