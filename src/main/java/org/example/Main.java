@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import java.io.InputStream;
 import java.util.List;
 
+
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
@@ -32,7 +33,7 @@ public class Main {
             }
 
         } catch (Exception e) {
-            log.error("Error al leer el archivo", e);
+            log.error("Error", e);
         }
     }
 }
