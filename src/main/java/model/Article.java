@@ -76,8 +76,8 @@ import org.example.Calculator;
 
         @Override
         public String toString() {
-            return "Article: " + nombre + " Cantidad: " +
-                    cantidad + " Precio: " + precio + " €" + "GrossAmount: " +
-                    getGrossAmount() + " €";
+            return "Article: " + nombre + "\n"+ " Cantidad: " +
+                    cantidad +"\n" + " Precio: " + precio + " €" + "\n" + "GrossAmount: " +
+                    getGrossAmount() + "€" + "\n";
         }
     }

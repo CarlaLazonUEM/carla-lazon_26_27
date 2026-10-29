@@ -55,7 +55,7 @@ public class Orden {
 
     @Override
     public String toString() {
-        return "Orden:" + "idPedido='" + idPedido
-                + "listaProductos = " + listaProductos + ", grossTotal = " + getGrossTotal();
+        return "Orden:" + idPedido +"\n"
+                + "listaProductos = " + listaProductos +"\n"+ "grossTotal = " + getGrossTotal() + "\n";
     }
 }
