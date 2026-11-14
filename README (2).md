@@ -88,3 +88,7 @@ Si deseas contribuir a este proyecto, por favor sigue estos pasos:
 ## Licencia
 
 Este proyecto está bajo la Licencia MIT - consulta el archivo LICENSE para más detalles.
+
+## Documentación de la Tarea 2: Tipo de Cambio EUR/USD en Tiempo Real
+Para obtener un valoe realista se usa la API REST (`https://open.er-api.com/v6/latest/EUR`) utilizando la clase estándar `HttpURLConnection` de Java.
+- Cada vez que se consulta la información de un pedido, la aplicación realiza una petición HTTP GET al servicio externo, procesa el texto de la respuesta en formato JSON para extraer la tasa de cambio actual del dólar en tiempo real.

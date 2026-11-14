@@ -24,6 +24,12 @@ public class OrderView extends JFrame {
 
         pack();
         setVisible(true);
+        try {
+            java.awt.Image icon = java.awt.Toolkit.getDefaultToolkit().getImage("app.png");
+            this.setIconImage(icon);
+        } catch (Exception e) {
+            System.err.println("No se pudo cargar el icono app.png: " + e.getMessage());
+        }
     }
     public String getSearchId() {
         //...
@@ -37,7 +43,12 @@ public class OrderView extends JFrame {
     public void displayOrder(Orden order, double rate) {
         //Display order details in resultArea
         if (order != null) {
-            resultArea.setText(order.toString() + "Rate Total: " + order.getDiscountedTotal(rate));
+            double totalEuros = order.getDiscountedTotal(rate);
+            double tipoCambio = 1.05;
+            double totalDolares = totalEuros * tipoCambio;
+            String textoMostrar = order.toString() +
+                    String.format("Total: %.2f € / %.2f $", totalEuros, totalDolares);
+            resultArea.setText(textoMostrar);
         } else {
             resultArea.setText("Order no encontrada.");
         }

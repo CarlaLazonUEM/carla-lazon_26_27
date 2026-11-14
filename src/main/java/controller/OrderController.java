@@ -55,6 +55,30 @@ public class OrderController {
             log.debug("Order no encontrada con ID: {}", id);
         }
     }
+
+    public double obtenerTipoCambioEurAUsd() {
+        try {
+            java.net.URL url = new java.net.URL("https://open.er-api.com/v6/latest/EUR");
+            java.net.HttpURLConnection request = (java.net.HttpURLConnection) url.openConnection();
+            request.setRequestMethod("GET");
+            request.connect();
+
+            java.util.Scanner scanner = new java.util.Scanner(url.openStream());
+            String response = scanner.useDelimiter("").next();
+            scanner.close();
+
+            String searchKey = "USD:";
+            int startIndex = response.indexOf(searchKey) + searchKey.length();
+            int endIndex = response.indexOf(",", startIndex);
+
+            return Double.parseDouble(response.substring(startIndex, endIndex).trim());
+
+        } catch (Exception e) {
+            System.err.println("Error en API de cambio. Usando fallback.");
+            return 1.05;
+        }
+    }
+
 }
 
 
