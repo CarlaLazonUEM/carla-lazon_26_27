@@ -49,8 +49,9 @@ public class Orden {
         return total;
     }
 
-    public double getDiscountedTotal(double porcentajeDescuento) {
-        return getGrossTotal() * (1 - porcentajeDescuento / 100.0);
+    public double getDiscountedTotal(double rate) {
+        double gross = getGrossTotal();
+        return gross - (gross * (rate / 100.0));
     }
 
     @Override

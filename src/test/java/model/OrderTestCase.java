@@ -13,6 +13,7 @@ public class OrderTestCase {
     @BeforeEach
     public void setUp() {
         orden = new Orden();
+        orden.getListaProductos().add(new Article("1", 1, 10.0, 1));
     }
 
     @Test
