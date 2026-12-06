@@ -88,3 +88,14 @@ Si deseas contribuir a este proyecto, por favor sigue estos pasos:
 ## Licencia
 
 Este proyecto está bajo la Licencia MIT - consulta el archivo LICENSE para más detalles.
+
+## Documentación de la Tarea 2: Tipo de Cambio EUR/USD en Tiempo Real
+Para obtener un valoe realista se usa la API REST (`https://open.er-api.com/v6/latest/EUR`) utilizando la clase estándar `HttpURLConnection` de Java.
+- Cada vez que se consulta la información de un pedido, la aplicación realiza una petición HTTP GET al servicio externo, procesa el texto de la respuesta en formato JSON para extraer la tasa de cambio actual del dólar en tiempo real.
+
+
+## Documentacion de la Tarea 3: Manual de Uso de la Aplicación (Nuevos Casos de Uso)
+1. **Listado inicial y búsqueda de pedidos:** Al iniciar la aplicación, en el panel lateral se muestra la lista de todos los IDs de pedidos disponibles en el sistema. Puedes seleccionar cualquiera de ellos (o escribir su ID en el buscador) y pulsar **Search** para visualizar el detalle de sus artículos y el importe total en EUR y USD.
+2. **Crear un nuevo pedido:** Pulsa el botón **Nuevo Pedido** para abrir el formulario de alta. Introduce un **ID único** (el sistema impide duplicar un ID ya existente) y añade uno o varios artículos indicando nombre, precio, cantidad y descuento. Al confirmar, el pedido se guarda en memoria y se sobrescribe automáticamente el fichero `orders.json`.
+3. **Borrar un pedido:** Selecciona o busca el ID del pedido que deseas eliminar y pulsa **Borrar Pedido**. Tras confirmar, el pedido se elimina tanto de la memoria como del fichero `orders.json`.
+4. **Editar un pedido (Cantidad y Descuento):** Con un pedido cargado en la vista de detalle, pulsa **Editar Pedido**. Se abrirá una ventana que permite modificar exclusivamente la **cantidad** y el **descuento** de cada artículo del pedido, recalculando su total y guardando los cambios en `orders.json`.
