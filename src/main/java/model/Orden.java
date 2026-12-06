@@ -22,6 +22,7 @@ public class Orden {
         this.listaProductos = listaProductos;
     }
 
+
     public String getidPedido() {
         return idPedido;
     }
@@ -32,6 +33,9 @@ public class Orden {
 
     public List<Article> getListaProductos() {
         return listaProductos;
+    }
+    public java.util.List<Article> getArticulos() {
+        return this.listaProductos;
     }
 
     public void setListaProductos(List<Article> listaProductos) {
@@ -54,9 +58,15 @@ public class Orden {
         return gross - (gross * (rate / 100.0));
     }
 
+    public void setArticulos(java.util.List<Article> articulos) {
+        this.listaProductos = articulos;
+    }
+
+
     @Override
     public String toString() {
-        return "Orden:" + idPedido +"\n"
-                + "listaProductos = " + listaProductos +"\n"+ "grossTotal = " + getGrossTotal() + "\n";
+        return "Orden:" + idPedido
+                + "listaProductos = " + listaProductos + "grossTotal = " + getGrossTotal();
     }
 }
+
